@@ -1,168 +1,157 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>数据工程 × AI 技术前沿周报｜2026-12-11</title>
-<meta name="description" content="2026-12-11 数据工程 × AI 技术前沿周报：Flink、Spark、ClickHouse、Kafka、Data Agent、MCP、Agent 运维与数据基础设施">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据工程 × AI 技术前沿周报｜2026-12-18</title>
+<meta name="description" content="2026-12-18 数据工程 × AI 技术前沿周报：Flink、Spark、ClickHouse、Kafka、Data Agent、MCP、Agent 运维、语义层、湖仓与多模态数据基础设施">
 <style>
-:root{--bg:#f6f8fb;--card:#fff;--text:#172033;--muted:#667085;--line:#e6eaf0;--blue:#2563eb;--green:#15803d;--amber:#b45309;--red:#b42318;--purple:#6941c6;--shadow:0 8px 28px rgba(16,24,40,.07)}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#f8fafc,#f3f6fa);color:var(--text);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1180px;margin:auto;padding:28px 18px 60px}.hero{background:linear-gradient(135deg,#101828,#1d2939 55%,#243b63);color:#fff;border-radius:24px;padding:34px 34px 30px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;right:-130px;top:-160px;background:rgba(96,165,250,.15)}.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b9d2ff}.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:10px 0}.hero p{max-width:820px;color:#d0d5dd;margin:10px 0 20px}.meta{display:flex;flex-wrap:wrap;gap:9px}.pill{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);padding:6px 11px;border-radius:999px;font-size:12px}.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}section{margin-top:28px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}.section-head h2{font-size:22px;margin:0}.section-head .sub{color:var(--muted);font-size:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(16,24,40,.03)}.kpi{padding:18px}.kpi b{font-size:28px;display:block}.kpi span{color:var(--muted);font-size:12px}.finding{border-left:4px solid var(--blue);padding-left:14px}.finding strong{display:block;margin-bottom:4px}.radar{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.radar th,.radar td{padding:12px 11px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}.radar th{background:#f8fafc;color:#475467;font-size:12px}.radar tr:last-child td{border-bottom:0}.tag{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:650;margin:2px 3px 2px 0;background:#eef2ff;color:#3730a3}.p0{background:#fee4e2;color:#b42318}.p1{background:#fff0d7;color:#b54708}.p2{background:#e8f5e9;color:#137333}.stable{background:#eaf7ef;color:#137333}.preview{background:#fff3e0;color:#b54708}.research{background:#f1eafe;color:#6941c6}.deep h3{margin:0 0 7px;font-size:18px}.deep h4{margin:14px 0 5px;font-size:13px;color:#344054}.quote{background:#f8fafc;border-left:3px solid #98a2b3;padding:12px 15px;color:#475467;border-radius:0 10px 10px 0}.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#0b1220;color:#d1e4ff;border-radius:12px;padding:15px;overflow:auto;font-size:12px;line-height:1.6}.arch{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:center}.node{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;text-align:center;box-shadow:0 2px 8px rgba(16,24,40,.04)}.arrow{text-align:center;color:#98a2b3;font-size:22px}.reading a.title{font-weight:700;font-size:16px}.reading .meta2{color:var(--muted);font-size:12px;margin:4px 0 8px}.footer{margin-top:34px;color:#667085;font-size:12px;border-top:1px solid var(--line);padding-top:18px}.note{font-size:13px;color:#667085}.rank{font-size:12px;font-weight:700}.mobile-hide{display:table-cell}@media(max-width:900px){.g4,.g3{grid-template-columns:repeat(2,1fr)}.arch{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}}@media(max-width:620px){.wrap{padding:14px 10px 40px}.hero{padding:25px 20px}.g4,.g3,.g2{grid-template-columns:1fr}.mobile-hide{display:none}.radar{font-size:13px}.radar th,.radar td{padding:9px 7px}}
+:root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#667085;--line:#e4e7ec;--blue:#2563eb;--green:#15803d;--amber:#b54708;--red:#b42318;--purple:#6941c6;--shadow:0 8px 28px rgba(16,24,40,.07)}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#f8fafc,#f2f5f9);color:var(--text);font:15px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1180px;margin:auto;padding:26px 18px 58px}.hero{background:linear-gradient(135deg,#0f172a,#1e293b 55%,#294a7a);color:#fff;border-radius:24px;padding:34px;box-shadow:var(--shadow);overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;right:-150px;top:-180px;background:rgba(96,165,250,.14)}.eyebrow{font-size:12px;letter-spacing:.12em;color:#b9d2ff}.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:9px 0}.hero p{max-width:900px;color:#d0d5dd;margin:10px 0 20px}.meta{display:flex;gap:9px;flex-wrap:wrap}.pill,.tag{display:inline-block;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700}.pill{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);font-weight:500}.tag{background:#eef2ff;color:#3730a3}.p0{background:#fee4e2;color:#b42318}.p1{background:#fff0d7;color:#b54708}.p2{background:#e8f5e9;color:#137333}.stable{background:#eaf7ef;color:#137333}.preview{background:#fff3e0;color:#b54708}.research{background:#f1eafe;color:#6941c6}.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}section{margin-top:28px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}.section-head h2{font-size:22px;margin:0}.sub{font-size:13px;color:var(--muted)}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(16,24,40,.03)}.kpi b{font-size:28px;display:block}.kpi span{color:var(--muted);font-size:12px}.finding{border-left:4px solid var(--blue);padding-left:14px}.finding strong{display:block;margin-bottom:4px}.quote{background:#f8fafc;border-left:3px solid #98a2b3;padding:12px 15px;color:#475467;border-radius:0 10px 10px 0}.radar{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);overflow:hidden}.radar th,.radar td{padding:11px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}.radar th{background:#f8fafc;color:#475467;font-size:12px}.radar tr:last-child td{border-bottom:0}.deep h3{margin:0 0 6px;font-size:18px}.deep h4{margin:13px 0 4px;font-size:13px;color:#344054}.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#0b1220;color:#d7e7ff;border-radius:12px;padding:14px;overflow:auto;font-size:12px;line-height:1.6}.arch{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.node{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}.reading .title{font-weight:750;font-size:16px}.reading .meta2{color:var(--muted);font-size:12px;margin:4px 0 8px}.footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}@media(max-width:900px){.g4,.g3{grid-template-columns:repeat(2,1fr)}.arch{grid-template-columns:1fr}}@media(max-width:620px){.wrap{padding:14px 10px 40px}.hero{padding:24px 20px}.g4,.g3,.g2{grid-template-columns:1fr}.radar{font-size:13px}.radar th,.radar td{padding:8px 7px}}
 </style>
 </head>
-<body>
-<div class="wrap">
+<body><div class="wrap">
 <header class="hero">
 <div class="eyebrow">DATA ENGINEERING × AI · WEEKLY INTELLIGENCE</div>
 <h1>数据工程 × AI 技术前沿周报</h1>
-<p><b>2026-12-11</b> · 本周重点：实时计算稳定性、Agent 原生分析数据库、Agent 安全与 MCP、湖仓/多模态数据基础设施。筛选窗口：2026-12-04 ～ 2026-12-11。</p>
-<div class="meta"><span class="pill">12 项候选</span><span class="pill">P0：4 项</span><span class="pill">本周新发布：Flink 1.20.6 / 2.2.2 / 2.3.1</span><span class="pill">Agent × Data Platform：核心主题</span></div>
+<p><b>2026-12-18</b> · 本周筛选窗口：12/12–12/18。核心主题：Flink 稳定性、Agent Context/语义层、MCP 治理、Doris 增量计算、Lance 2.3 多模态数据基础设施、Airflow Agent 调度。</p>
+<div class="meta"><span class="pill">10 项高价值更新</span><span class="pill">P0：4 项</span><span class="pill">本周新增：Lance 2.3 / Unity Ontology / Airflow 3.4.1</span><span class="pill">Agent × Data Platform：主线</span></div>
 </header>
 
-<section>
-<div class="grid g4">
-<div class="card kpi"><b>3</b><span>Flink 稳定线本周补丁发布</span></div>
-<div class="card kpi"><b>26.11</b><span>ClickHouse 当前版本，95 features</span></div>
-<div class="card kpi"><b>4.4.0</b><span>Kafka 当前支持主线</span></div>
-<div class="card kpi"><b>1–3 天</b><span>最值得做的 PoC 周期</span></div>
-</div>
-</section>
+<section><div class="grid g4">
+<div class="card kpi"><b>1.20.6</b><span>Flink 当前 1.20 稳定维护线</span></div>
+<div class="card kpi"><b>26.11.23.9</b><span>ClickHouse 12/17 stable build</span></div>
+<div class="card kpi"><b>2.3</b><span>Lance stable format，12/17 发布</span></div>
+<div class="card kpi"><b>3.4.1</b><span>Airflow 12/11 发布，Agent provider 已进入 durable execution</span></div>
+</div></section>
 
-<section>
-<div class="section-head"><h2>1. 本周执行摘要</h2><span class="sub">先看结论，再看细节</span></div>
+<section><div class="section-head"><h2>1. 本周执行摘要</h2><span class="sub">生产价值优先</span></div>
 <div class="grid g2">
-<div class="card finding"><strong>① Flink 本周真正值得动作的是“稳定性升级”，而非追新特性。</strong>1.20.6 修复 56 项、2.2.2 修复 85 项、2.3.1 修复 106 项；SQL Gateway 敏感配置脱敏、checkpoint restore、watermark、FORWARD/REBALANCE 等问题直接触及生产风险。对你当前 Flink 1.20 生产线，1.20.6 是本周最高确定性收益之一。</div>
-<div class="card finding"><strong>② ClickHouse 26.11 与 Agent workload 已经形成清晰结合点。</strong>Vortex、JOIN optimizer、GROUP BY、Parquet/Iceberg 读取优化之外，本周出现了面向 Agent 的高并发分析数据库 Dogbase，以及 ClickHouse 自身围绕 Agent/Observability 的工程化实践。重点应转向“Agent Task 成本/延迟”，而不是单 SQL QPS。</div>
-<div class="card finding"><strong>③ Agent 基础设施的关键矛盾正在从“会不会调用工具”变成“工具调用是否安全、可审计、可恢复”。</strong>Pydantic AI 2.80.0 修复多项 MCP/App、文件与浏览器边界问题；这说明 MCP/Skill 进入生产后，权限、数据外泄、沙箱和工具输入输出隔离会成为数据平台的基础设施问题。</div>
-<div class="card finding"><strong>④ 数据平台正在被重新设计为 Agent 的执行面。</strong>Datadog Dogbase 内置 MCP、查询指导与 chained query；Databricks Genie for Industries 将行业 ontology、skills、connectors 封装进 context engine；LanceDB 则继续把训练数据/多模态数据版本化与可查询化。趋势不是“给 Agent 接一个数据库”，而是“让数据平台成为 Agent 的可控执行环境”。</div>
+<div class="card finding"><strong>① 本周最大的“可直接落地”项仍是 Flink 1.20.6 回归升级。</strong>12/5 发布、修复 56 项，包含 SQL Gateway 敏感配置脱敏、watermark、checkpoint restore、source fetch、parallelism mismatch 等生产问题。官方明确建议升级。citeturn333921search0</div>
+<div class="card finding"><strong>② Agent 的核心基础设施竞争点正在从 Tool Calling 转向 Context Governance。</strong>Databricks 12/16 发布 Unity Ontology，把 ontology、metric views、pages、learned snippets 与 Catalog 权限统一，并通过 MCP/API 供任意 Agent 使用。citeturn197874news2</div>
+<div class="card finding"><strong>③ 多模态数据基础设施正在从 Vector DB 走向“可分析、可训练、可随机访问”的统一数据格式。</strong>Lance 2.3 于 12/17 stable，针对 sparse tensors、tokens、embeddings、image random reads 做编码和访问优化，并强调同一份数据同时服务分析、训练和点读。citeturn197874search11</div>
+<div class="card finding"><strong>④ 调度系统正在吸收 Agent 的 durable execution、审批与重试语义。</strong>Airflow 3.4.1 已发布；其 Common AI provider 1.3.0 于 12/8 将 AgentOperator/@task.agent 的 durable execution 默认打开，重试时回放已完成的 model/tool 调用。citeturn366824search1turn366824search2</div>
 </div>
-<p class="quote">趋势判断：<b>2027 年数据平台的竞争点会从“计算/存储性能”扩展到“Agent 能否以低成本、可验证、最小权限的方式使用数据并完成闭环动作”。</b></p>
+<p class="quote"><b>趋势判断：</b>数据平台正在从“Agent 的数据源”演进成“Agent 的执行与治理底座”；未来重点指标会从 SQL QPS 扩展到 Agent Task Success、Context Freshness、Tool Cost、Policy Violations 和可恢复性。</p>
 </section>
 
-<section>
-<div class="section-head"><h2>2. 本周技术雷达</h2><span class="sub">按生产落地价值排序，过滤营销型资讯</span></div>
-<table class="radar">
-<thead><tr><th>#</th><th>方向 / 技术</th><th>本周变化</th><th>成熟度</th><th>为什么重要</th><th>建议</th></tr></thead>
-<tbody>
-<tr><td>01</td><td><b>Flink 1.20.6</b><br><span class="tag p0">P0</span></td><td>12/5 发布；56 issues；含 CVE 修复、SQL Gateway 脱敏、watermark、checkpoint、parallelism mismatch 等生产 bug。</td><td><span class="tag stable">Stable</span></td><td>与你当前 1.20 生产链路直接相关，收益确定。</td><td>先在现有镜像做回归，优先升级。</td></tr>
-<tr><td>02</td><td><b>Flink 2.2.2 / 2.3.1</b><br><span class="tag p1">P1</span></td><td>12/5、12/9 分别发布；85 / 106 issues。</td><td><span class="tag stable">Stable</span></td><td>反映新架构线的恢复、state、join、watermark 稳定性。</td><td>用于下一代基线 PoC，不急于替换 1.20。</td></tr>
-<tr><td>03</td><td><b>ClickHouse 26.11</b><br><span class="tag p0">P0</span></td><td>12/4 发布：95 features、364 perf、932 fixes；Vortex、JOIN optimizer、Parquet/Iceberg 读取优化。</td><td><span class="tag stable">Stable</span></td><td>OLAP + lakehouse + Agent 查询成本的交汇点。</td><td>做 Agent workload benchmark。</td></tr>
-<tr><td>04</td><td><b>Datadog Dogbase</b><br><span class="tag p0">P0</span></td><td>12/10 发布 private preview；Agent-native DB，内置 MCP、query guidance、query chaining，兼容 ClickHouse wire protocol。</td><td><span class="tag preview">Private Preview</span></td><td>说明“Agent 专用 OLAP”正在成为独立工程方向。</td><td>研究其 workload model，不急于选型。</td></tr>
-<tr><td>05</td><td><b>Pydantic AI 2.80.0</b><br><span class="tag p0">P0</span></td><td>12/8 发布并修复多项安全问题：MCP App tool input credential exposure、CodeMode/deferred result 文件边界、browser egress 等。</td><td><span class="tag stable">Security Fix</span></td><td>Agent + MCP 生产化必须把工具输入输出当不可信边界。</td><td>建立 MCP/Skill 安全 checklist。</td></tr>
-<tr><td>06</td><td><b>Databricks Genie for Industries</b><br><span class="tag p1">P1</span></td><td>12/10 GA；context engine = industry ontology + packaged skills + connectors/data。</td><td><span class="tag stable">GA</span></td><td>把语义层/指标口径/skills 作为 Agent runtime context。</td><td>对照自建 Data Agent 的 semantic layer 设计。</td></tr>
-<tr><td>07</td><td><b>LanceDB：训练数据版本化</b><br><span class="tag p1">P1</span></td><td>12/10 工程文章：不搬迁视频档案，在 LanceDB 中 curate/enrich training clips，并 pin dataset versions 保证 rerun 一致。</td><td><span class="tag preview">Evolving</span></td><td>多模态数据基础设施从向量检索向 dataset lineage / reproducibility 延伸。</td><td>关注训练集/多模态治理，而非只看 Vector DB。</td></tr>
-<tr><td>08</td><td><b>Confluent Cloud for Apache Flink</b><br><span class="tag p1">P1</span></td><td>12/4 新增 5 个云区域，且支持 public/private networking 与 UDF 能力。</td><td><span class="tag stable">Service GA/Regional</span></td><td>跨地域实时计算部署弹性扩大，尤其涉及数据驻留与网络隔离。</td><td>关注跨区实时计算的网络/数据合规成本。</td></tr>
-<tr><td>09</td><td><b>Kafka 4.4.0</b><br><span class="tag p2">P2</span></td><td>本周无新主线发布；当前支持版本仍为 4.4.0（10/22），4.3.2 为 10/23。</td><td><span class="tag stable">Stable</span></td><td>本周重点不是升级，而是避免被低价值“Kafka 新闻”干扰。</td><td>保持版本治理与 tiered storage 风险跟踪。</td></tr>
-<tr><td>10</td><td><b>Spark 4.4 release train</b><br><span class="tag p2">P2</span></td><td>本周仍处于 4.4 RC 后期/QA 窗口；4.3.0 是 10/30 最近稳定 feature release。</td><td><span class="tag preview">RC/QA</span></td><td>适合做下一周期兼容性验证，但不是本周生产升级项。</td><td>跟踪 4.4 GA，提前跑兼容性。</td></tr>
-<tr><td>11</td><td><b>Doris 5.0 Incremental Computing</b><br><span class="tag p1">P1</span></td><td>近期持续推进 Changelog / Table Stream / IVM，与 Flink Doris Connector 打通。</td><td><span class="tag preview">Preview</span></td><td>让 OLAP 从“被动查询”走向增量计算与下游变化输出。</td><td>重点评估实时指标/Agent context freshness。</td></tr>
-<tr><td>12</td><td><b>MCP Release Governance</b><br><span class="tag p1">P1</span></td><td>本周无新 spec release；但 11/11 已公布更可预测的 release cycle，进入企业治理阶段。</td><td><span class="tag research">Protocol</span></td><td>决定企业 MCP Gateway、SDK、Skill 兼容性管理方式。</td><td>建立版本、权限、审计、schema 兼容策略。</td></tr>
-</tbody></table>
-</section>
+<section><div class="section-head"><h2>2. 本周技术雷达</h2><span class="sub">10 项，过滤重复与纯营销资讯</span></div>
+<table class="radar"><thead><tr><th>#</th><th>方向 / 技术</th><th>本周变化</th><th>成熟度</th><th>工程影响</th><th>是否跟进</th></tr></thead><tbody>
+<tr><td>01</td><td><b>Flink 1.20.6</b><br><span class="tag p0">P0</span></td><td>12/5 修复 56 issues，覆盖安全、watermark、checkpoint、source、parallelism。</td><td><span class="tag stable">Stable</span></td><td>直接降低现有 1.20 生产风险。</td><td><b>立即</b>：做回归升级。</td></tr>
+<tr><td>02</td><td><b>ClickHouse 26.11</b><br><span class="tag p0">P0</span></td><td>12/4 发布；95 features、364 perf、932 fixes；本周 12/17 stable build 26.11.23.9。</td><td><span class="tag stable">Stable</span></td><td>JOIN、aggregation、Parquet/Iceberg/Vortex 对 Agent/湖仓 workload 有价值。citeturn312833search3turn312833search11</td><td>建议 benchmark。</td></tr>
+<tr><td>03</td><td><b>Unity Ontology</b><br><span class="tag p0">P0</span></td><td>12/16 发布并开源到 Unity Catalog OSS；Ontology MCP/API、Ontology Manager、治理权限统一。</td><td><span class="tag stable">Available / OSS</span></td><td>把 Semantic Layer 从 Agent 私有 prompt/memory 变成企业级 governed context。</td><td><b>重点研究</b>。</td></tr>
+<tr><td>04</td><td><b>Lance 2.3</b><br><span class="tag p0">P0</span></td><td>12/17 stable；sparse tensors、token arrays、embeddings、image random access 进一步优化。</td><td><span class="tag stable">Stable</span></td><td>多模态数据可在同一格式中兼顾 filter/scan、训练 batch、point read。</td><td>多模态平台值得 PoC。</td></tr>
+<tr><td>05</td><td><b>Airflow AI Provider 1.3.0</b><br><span class="tag p1">P1</span></td><td>12/8 durable execution 默认开启；retry 回放已完成的 model/tool calls。</td><td><span class="tag stable">Stable Provider</span></td><td>Agent workflow 开始具备工作流引擎级的确定性恢复语义。</td><td>值得研究调度集成。</td></tr>
+<tr><td>06</td><td><b>Airflow 3.4.1</b><br><span class="tag p1">P1</span></td><td>12/11 发布维护版本；3.4 主线已提供 bounded Task Loops、multi-language DAG、AI provider。</td><td><span class="tag stable">Stable</span></td><td>Agent loop 与 DAG/审批/重试的边界越来越清晰。</td><td>关注 control plane 设计。</td></tr>
+<tr><td>07</td><td><b>Doris 5.0 Changelog / Table Stream / IVM</b><br><span class="tag p1">P1</span></td><td>12/15 文档更新；行级 change 可被 Table Stream、incremental query、IVM 和 Flink Connector 消费。</td><td><span class="tag preview">Experimental</span></td><td>OLAP 表开始具备可消费的 change stream，可用于 context refresh。</td><td>建议做 freshness PoC。citeturn312833search4turn312833search5</td></tr>
+<tr><td>08</td><td><b>MCP Release Governance</b><br><span class="tag p1">P1</span></td><td>下一次 spec release 已从 2026/12 调整到 2027/03/30；SDK tier/conformance 体系继续推进，Swift SDK 12/17 晋升 Tier 1。</td><td><span class="tag research">Protocol</span></td><td>企业 MCP Gateway 应开始管理版本、conformance、SDK 生命周期。</td><td>值得跟进治理而非追新 feature。citeturn366824search3turn366824search16</td></tr>
+<tr><td>09</td><td><b>Spark 4.3 / 4.4 release train</b><br><span class="tag p2">P2</span></td><td>4.3.0 已稳定；4.4 release branch/RC 周期结束后进入下一阶段。</td><td><span class="tag stable">Stable + Next</span></td><td>4.3 的 Real-Time Mode stateful processing 与 Declarative Pipelines Auto CDC 值得做能力验证。citeturn312833search7turn312833search8</td><td>中期验证。</td></tr>
+<tr><td>10</td><td><b>Kafka 4.4.0</b><br><span class="tag p2">P2</span></td><td>当前支持主线仍为 4.4.0（10/22），本周无高价值主线 release。</td><td><span class="tag stable">Stable</span></td><td>本周重点不是升级，而是保持 Kafka 4.4 compatibility / ops baseline。</td><td>跟踪即可。citeturn333921search5turn333921search10</td></tr>
+</tbody></table></section>
 
-<section>
-<div class="section-head"><h2>3. 深度分析：本周最值得跟进的 7 项</h2><span class="sub">事实与工程判断分开</span></div>
+<section><div class="section-head"><h2>3. 深度分析</h2><span class="sub">事实 → 工程含义 → 落地路径</span></div>
 <div class="grid g2 deep">
-<article class="card"><h3>01 · Flink 1.20.6：现在就该做升级回归</h3><h4>发生了什么</h4><p>12/5 发布，56 项修复；官方明确建议用户升级。值得注意的是 SQL Gateway 敏感配置脱敏、watermark 恢复、RocksDB checkpoint restore、FORWARD→REBALANCE 行为、source fetcher 等都属于生产链路问题。</p><h4>工程影响</h4><p>对 Flink 1.20 用户，收益主要是降低异常恢复与安全风险，而不是性能“跃迁”。尤其你当前有 Kafka backlog、checkpoint、autoscaling 等场景，升级后应重新验证 source、checkpoint、rescale。</p><h4>PoC</h4><p>复制现有 1.20 作业：Kafka → Flink → OBS/Doris；比较 lag catch-up、checkpoint、restart、watermark、rescale 五项指标。</p><a href="https://flink.apache.org/2026/12/05/apache-flink-1.20.6-release-announcement/" target="_blank" rel="noopener noreferrer">官方 Release</a></article>
-<article class="card"><h3>02 · ClickHouse 26.11：Agent workload 的数据库执行层</h3><h4>发生了什么</h4><p>12/4 发布 95 features、364 performance optimizations、932 fixes。JOIN optimizer、adaptive aggregation、Parquet columns cache、Iceberg request reduction、Vortex 都直接影响混合分析。</p><h4>工程影响</h4><p>Agent 会把“一个问题”放大成多轮 schema retrieval、SQL、validation、repair、aggregation。因此需要从 query QPS 迁移到 task-level latency、compute seconds、cost/task。</p><div class="code">Agent Task
-  ├─ schema discovery
-  ├─ SQL #1
-  ├─ validation
-  ├─ SQL repair
-  └─ final aggregation
-=> measure: p95 task latency + compute/task + $/success</div><a href="https://clickhouse.com/blog/clickhouse-release-26-11" target="_blank" rel="noopener noreferrer">官方 Release</a></article>
-<article class="card"><h3>03 · Dogbase：Agent-native analytical database</h3><h4>发生了什么</h4><p>Datadog 12/10 公布 private preview。其设计目标是连续写入、极高并发、实时+历史分析，并提供内置 MCP、query guidance、query chaining，且兼容 ClickHouse wire protocol。</p><h4>工程判断</h4><p>这不是“又一个 OLAP”这么简单：Agent 的查询模式是递归、突发、机器驱动。数据库开始针对 Agent 的 fan-out、trace、business outcome 联合分析优化。</p><h4>建议</h4><p>不要立即引入；先把自己的 Agent workload 特征测出来，再比较 Doris/ClickHouse/Datadog 类架构。</p><a href="https://www.datadoghq.com/blog/introducing-dogbase/" target="_blank" rel="noopener noreferrer">工程文章</a></article>
-<article class="card"><h3>04 · Pydantic AI 2.80.0：MCP 安全已经进入数据平台边界</h3><h4>发生了什么</h4><p>12/8 发布 2.80.0，修复多个中高等级问题，包括 MCP App tool input 中服务端注入凭证泄漏到终端用户、CodeMode/deferred tool result 文件访问边界、浏览器 egress 等。</p><h4>为什么重要</h4><p>Data Agent 一旦拥有 SQL、DAG、Kafka、Kubernetes 等工具，工具参数和返回结果就是跨信任域数据。不能把 MCP 当成“安全的 API wrapper”。</p><h4>建议</h4><p>所有 tool 设计加入身份、作用域、输入 schema、输出脱敏、网络 egress、审计和人工审批；生产环境固定版本并建立 advisory 订阅。</p><a href="https://github.com/pydantic/pydantic-ai/releases/tag/v2.80.0" target="_blank" rel="noopener noreferrer">Release / Security</a></article>
-<article class="card"><h3>05 · Databricks Genie for Industries：Semantic Layer → Skills → Agent</h3><h4>发生了什么</h4><p>12/10 GA。行业 context engine 将 ontology、定义与 metrics 作为 packaged skills，再连接 partner data/connectors。</p><h4>工程影响</h4><p>这强化了一个趋势：Text-to-SQL 的核心竞争力不是“模型写 SQL”，而是业务语义、指标定义、权限与可验证上下文。企业自建 Data Agent 应把 semantic layer 作为独立资产。</p><h4>落地路径</h4><p>先从 20–50 个核心指标建立 metric/term catalog，再让 Agent 通过受控 retrieval 读取 definitions；SQL 生成必须引用这些语义对象。</p><a href="https://docs.databricks.com/aws/en/release-notes/product/2026/december" target="_blank" rel="noopener noreferrer">官方 Release Notes</a></article>
-<article class="card"><h3>06 · LanceDB：多模态数据开始强调可复现数据集</h3><h4>发生了什么</h4><p>12/10 工程文章展示在不迁移视频档案的情况下，在 LanceDB 中 curate/enrich training clips，并通过 pin dataset versions 保证 rerun 使用相同输入。</p><h4>工程影响</h4><p>向量数据库正在从“检索服务”向“AI data infrastructure”移动：对象、embedding、metadata、dataset version、训练/评估 lineage 开始统一。</p><h4>建议</h4><p>如果建设多模态 Data Agent/训练数据平台，重点评估 versioned dataset、增量构建、对象引用和可重放性，而不是单纯 benchmark ANN。</p><a href="https://www.lancedb.com/blog/build-training-datasets-without-migrating-your-video-archive/" target="_blank" rel="noopener noreferrer">工程文章</a></article>
-<article class="card"><h3>07 · Doris 5.0：OLAP 开始产生“变化流”</h3><h4>发生了什么</h4><p>Doris 5.0 preview 持续推进 Changelog、Table Stream、IVM；Flink Doris Connector 可把 Doris 内部变化继续送往下游。</p><h4>工程影响</h4><p>传统数仓是 source → compute → table → query。增量计算后，table 本身也可以成为可消费的 change stream，这对于实时指标、缓存刷新、Agent context freshness 很关键。</p><h4>建议</h4><p>优先做“指标表变化 → Agent context cache 更新”的小实验，而不是直接替换现有数仓。</p><a href="https://doris.apache.org/blog/apache-doris-5-cdc-changelog/" target="_blank" rel="noopener noreferrer">官方技术文章</a></article>
-</div>
-</section>
+<article class="card"><h3>01 · Unity Ontology：Semantic Layer 正式成为 Agent Control Plane 的候选组件</h3><h4>是什么</h4><p>Databricks 将 Genie Ontology 演进为 Unity Ontology，放进 Unity Catalog；Domains、Pages、Metric Views、learned Ontology Snippets 与数据权限共治，并通过 MCP/API 提供给任意 Agent。citeturn197874news2</p><h4>为什么重要</h4><p>Text-to-SQL 的瓶颈越来越不是 SQL syntax，而是“哪个指标、哪个口径、哪个权限、哪个上下文”。如果每个 Agent 自己维护 prompt/skill/memory，会迅速出现语义漂移。</p><h4>推荐架构</h4><div class="code">Catalog / Metric / Terms / Policy
+            ↓
+      Governed Context
+            ↓ MCP
+      Data Agent / O&M Agent
+            ↓
+    Doris / Flink / Kafka / K8s</div><h4>PoC</h4><p>先做 20 个核心指标 + 50 个业务术语；把指标定义、owner、权限、样例 SQL、质量规则统一成 context objects，再让 Agent 只通过受控 retrieval 使用。</p></article>
 
-<section>
-<div class="section-head"><h2>4. 优先试点 Top 5</h2><span class="sub">按现在就值得投入的程度</span></div>
+<article class="card"><h3>02 · Lance 2.3：AI 数据集开始具备“湖仓式”存储特征</h3><h4>是什么</h4><p>Lance 2.3 stable 通过 PlanarLayout、稀疏有效性结构和列级自适应编码，降低 sparse tensors、tokens、embeddings 的存储/扫描成本，同时优化单图像随机读取。官方在多数据集基准中报告了明显的空间和 S3 访问改善。citeturn197874search11</p><h4>为什么与平台相关</h4><p>传统架构常把 Parquet/湖仓用于分析，把 WebDataset/对象存储用于训练，再把 Vector DB 用于检索，导致多份数据。Lance 的方向是让一份数据同时支持过滤、训练 batch、point read。</p><h4>落地边界</h4><p>适合视频、图像、embedding、tokenized dataset 等 AI-native 数据；不应因为“AI”标签替换成熟的 Iceberg/Paimon 事实表体系。</p><h4>PoC</h4><p>选 100GB–1TB 多模态样本，对比现有 Parquet + object + vector 组合与 Lance 2.3 的 storage、scan、random-read、rebuild 成本。</p></article>
+
+<article class="card"><h3>03 · Airflow Agent durable execution：调度系统开始管理 Agent 状态机</h3><h4>本周变化</h4><p>Common AI provider 1.3.0 于 12/8 将 AgentOperator/@task.agent 的 durable execution 默认打开；可重试 Agent 会记录 model response/tool call，重试时 replay，而不是重复执行已完成工具。citeturn366824search2</p><h4>架构意义</h4><p>这是一个关键转折：Agent loop 不再只是应用进程内的 while-loop，而开始成为 scheduler 可观察、可恢复的 execution graph。</p><h4>推荐路径</h4><p>把 Agent 分成“推理状态”和“副作用动作”。读操作可 replay；写操作必须幂等、带 approval/idempotency key。调度器负责 retry、timeout、HITL、audit，Agent 负责 reasoning。</p><div class="code">Scheduler
+  ├─ retry / timeout
+  ├─ durable state
+  ├─ approval
+  └─ audit
+       ↓
+Agent
+  ├─ reason
+  ├─ retrieve
+  └─ tool call</div></article>
+
+<article class="card"><h3>04 · Doris 5.0：把指标表变成 Agent 可订阅的事实流</h3><h4>本周变化</h4><p>Doris 文档 12/15 更新：Changelog 记录 insert/update/delete，并可被 Table Stream、Incremental Query、IVM 和 Flink Doris Connector 消费；当前仍是 experimental。citeturn312833search4turn312833search5</p><h4>工程价值</h4><p>这让“数据变化 → context refresh”成为可实现的基础能力。Agent 不需要每次重新扫描整张指标表。</p><h4>PoC</h4><p>Doris 指标表 → Changelog → Flink → Redis/Lance/Context Cache → Data Agent；测 source-to-context freshness、丢变更率和 replay。</p></article>
+
+<article class="card"><h3>05 · ClickHouse 26.11：从 SQL benchmark 转向 Agent task benchmark</h3><h4>本周变化</h4><p>26.11 有 95 features、364 performance optimizations、932 fixes；新 JOIN optimizer、adaptive aggregation、Parquet cache、Iceberg request reduction、Vortex 支持都与混合数据访问有关。citeturn312833search3</p><h4>工程判断</h4><p>Agent 会将一个用户问题拆成 schema discovery → SQL → validation → repair → aggregation，多轮 machine-generated query 让传统 QPS 指标失真。</p><h4>建议</h4><p>用“成功回答一次业务问题的总成本”作为一级指标：Success Rate、P95 Task Latency、SQL/Task、Compute seconds/Task、Tokens/Task、$/Success。</p></article>
+
+<article class="card"><h3>06 · Flink 1.20.6：优先做生产稳定性而非版本追逐</h3><h4>本周变化</h4><p>12/5 修复 56 issues，官方明确建议升级；包括 SQL Gateway 脱敏、watermark idle/reactivation、RocksDB restore、source fetcher、FORWARD/REBALANCE 等。citeturn333921search0</p><h4>对你当前环境的意义</h4><p>尤其应该覆盖 Kafka backlog、checkpoint 300s、rescale、source backpressure 和 OBS sink 的回归；不要只跑 happy-path。</p><h4>建议</h4><p>1–2 天完成镜像替换 + 压测 + 故障注入；若无性能回退且恢复指标改善，可进入灰度。</p></article>
+</div></section>
+
+<section><div class="section-head"><h2>4. 优先试点 Top 5</h2><span class="sub">P0/P1/P2</span></div>
 <div class="grid g2">
-<div class="card"><span class="tag p0">P0</span><h3>Flink 1.20.6 生产回归</h3><p><b>为什么现在：</b>官方推荐升级，且修复项覆盖 checkpoint、watermark、source、SQL Gateway 与安全。</p><p><b>PoC：</b>镜像升级 → 复制一条 Kafka 实时链路 → 压测/故障注入 → checkpoint/rescale/restart 对比。</p><p><b>指标：</b>恢复时长、checkpoint P95、Kafka lag catch-up、watermark correctness、CPU/内存。</p></div>
-<div class="card"><span class="tag p0">P0</span><h3>Agent Query Cost Benchmark</h3><p><b>为什么现在：</b>ClickHouse 26.11 + Dogbase 同时说明 Agent 正成为新的分析 workload。</p><p><b>PoC：</b>100 个真实业务问题；每题允许最多 10 次 tool/SQL；Doris vs ClickHouse。</p><p><b>指标：</b>task success、P95、SQL count/task、compute seconds/task、token、$/success。</p></div>
-<div class="card"><span class="tag p0">P0</span><h3>Data Platform MCP Gateway</h3><p><b>为什么现在：</b>MCP/Skill 正进入生产，安全 advisory 说明直接暴露工具的边界风险。</p><p><b>PoC：</b>只接 Doris + Flink 两类 read-only tools；统一 auth、scope、audit、rate limit。</p><p><b>指标：</b>tool success、policy deny accuracy、审计完整率、越权测试通过率。</p></div>
-<div class="card"><span class="tag p1">P1</span><h3>Semantic Layer + Text-to-SQL Validator</h3><p><b>为什么现在：</b>行业 context engine 将 ontology/metrics/skills 作为 Agent 上下文；自建 Agent 应先补语义资产。</p><p><b>PoC：</b>20 个指标 + 100 个问题；schema retrieval → semantic retrieval → SQL → EXPLAIN → execution → repair。</p><p><b>指标：</b>execution accuracy、wrong-table rate、repair rate、P95、token。</p></div>
-<div class="card"><span class="tag p1">P1</span><h3>Doris Changelog → Agent Context Refresh</h3><p><b>为什么现在：</b>实时指标不是“每天刷新一次”，Agent 需要知道业务事实何时改变。</p><p><b>PoC：</b>选择 1 张核心指标表，捕获变化，刷新 Redis/Lance/semantic cache。</p><p><b>指标：</b>source-to-context freshness、update loss、replayability、Agent answer freshness。</p></div>
-</div>
-</section>
+<div class="card"><span class="tag p0">P0</span><h3>Flink 1.20.6 回归升级</h3><p><b>现在试：</b>官方明确建议升级，且修复覆盖你常见的 checkpoint/watermark/source/rescale 风险。</p><p><b>PoC：</b>现有 Kafka → Flink → OBS/Doris 作业跑双版本；注入 restart/rescale/lag。</p><p><b>指标：</b>checkpoint P95、recovery time、lag catch-up、watermark correctness、CPU/网络。</p></div>
+<div class="card"><span class="tag p0">P0</span><h3>Semantic Context Layer</h3><p><b>现在试：</b>Unity Ontology 说明企业 Agent 需要共享、可治理、可追溯的业务上下文。</p><p><b>PoC：</b>20 指标 + 50 terms + 100 Text-to-SQL questions；建立 context retrieval 与权限过滤。</p><p><b>指标：</b>execution accuracy、wrong-table rate、context hit rate、P95、token。</p></div>
+<div class="card"><span class="tag p0">P0</span><h3>Doris Changelog → Agent Context</h3><p><b>现在试：</b>把“实时数仓更新”直接转成“Agent context 更新”，验证平台闭环。</p><p><b>PoC：</b>Doris → Changelog → Flink → Context Cache；只选一张指标表。</p><p><b>指标：</b>source-to-context freshness、update loss、replayability、answer freshness。</p></div>
+<div class="card"><span class="tag p1">P1</span><h3>Airflow Agent Durable Execution</h3><p><b>现在试：</b>验证 scheduler 是否能承担 Agent retry/HITL/audit，而不是让 Agent 自己管理状态。</p><p><b>PoC：</b>一个 Agent DAG，设计一个会失败的 tool call + 一个幂等写操作。</p><p><b>指标：</b>重复 tool 执行率、恢复成功率、状态可追溯性、HITL 等待时间。</p></div>
+<div class="card"><span class="tag p1">P1</span><h3>Lance 2.3 多模态数据集</h3><p><b>现在试：</b>如果存在视频/图片/embedding 数据，Lance 2.3 的“一份数据多种访问模式”值得验证。</p><p><b>PoC：</b>100GB 样本对比 Parquet+object 与 Lance 2.3。</p><p><b>指标：</b>GB/TB、S3 GET、scan latency、random read P95、训练 batch throughput。</p></div>
+</div></section>
 
-<section>
-<div class="section-head"><h2>5. 架构演进视角</h2><span class="sub">Data Plane + Agent Control Plane</span></div>
+<section><div class="section-head"><h2>5. 架构演进视角</h2><span class="sub">Data Plane + Agent Control Plane</span></div>
 <div class="card">
 <div class="arch">
-<div class="node"><b>Human / App</b><br><small>问题 / 事件</small></div><div class="arrow">→</div>
-<div class="node"><b>Agent Plane</b><br><small>Skill · Memory · MCP · Eval</small></div><div class="arrow">→</div>
-<div class="node"><b>Policy / Gateway</b><br><small>RBAC · Audit · Budget · Approval</small></div>
+<div class="node"><b>Human / Event</b><br><small>问题 · 告警 · 调度</small></div><div class="node"><b>Agent Plane</b><br><small>Skill · Memory · MCP</small></div><div class="node"><b>Context Plane</b><br><small>Metrics · Ontology · Lineage</small></div><div class="node"><b>Policy Plane</b><br><small>RBAC · Budget · Approval</small></div><div class="node"><b>Execution Plane</b><br><small>Flink · Doris · Kafka · K8s</small></div>
 </div>
-<div style="height:10px"></div>
-<div class="arch">
-<div class="node"><b>Scheduler</b><br>Airflow / DAG</div><div class="node"><b>Stream</b><br>Flink / Kafka</div><div class="node"><b>OLAP</b><br>Doris / ClickHouse</div><div class="node"><b>Lakehouse</b><br>Iceberg / Paimon</div><div class="node"><b>Multimodal</b><br>Lance / Object</div>
-</div>
-<p class="quote" style="margin-top:14px">架构变化：过去 Agent 是应用层，数据平台是被调用的基础设施；现在 Agent 自身成为一种高频、递归、带策略的计算消费者，因此平台需要提供 <b>Agent-aware execution、cost control、policy、observability、recovery</b>。</p>
-</div>
-</section>
+<p class="quote">建议的长期形态：<b>Context Plane</b> 负责“Agent 应该知道什么”，<b>Policy Plane</b> 负责“Agent 可以做什么”，<b>Scheduler/Execution Plane</b> 负责“动作如何可靠执行”。这比把所有能力塞进一个 Agent Framework 更容易生产化。</p>
+<div class="code">Event / User
+    ↓
+Agent → Context Retrieval → Policy Check
+    ↓                         ↓
+Skill / MCP ─────────────→ Scheduler
+                              ↓
+                    Flink / Kafka / Doris / K8s
+                              ↓
+                     Metrics / Trace / Audit
+                              ↺ Context Refresh</div>
+</div></section>
 
-<section>
-<div class="section-head"><h2>6. 趋势判断：未来 1–3 个月</h2></div>
+<section><div class="section-head"><h2>6. 趋势判断：未来 1–3 个月</h2></div>
 <div class="grid g3">
-<div class="card"><span class="tag stable">短期可落地</span><h3>Agent Query Governance</h3><p>SQL/tool 调用需要预算、限流、权限、审计和结果验证；“每个 Agent 一个数据库账号”会快速失控。</p></div>
-<div class="card"><span class="tag stable">短期可落地</span><h3>Semantic Layer 产品化</h3><p>指标、业务术语、权限、样例 SQL、数据质量将成为 Agent 的“可检索编译上下文”。</p></div>
-<div class="card"><span class="tag p1">中期观察</span><h3>Agent × Stream Runtime</h3><p>Flink Agents 0.4 已具备 sub-agent、decision model、routing、multimodal、trace log，值得持续跟进 1.0。</p></div>
-<div class="card"><span class="tag p1">中期观察</span><h3>OLAP → Agent-native Analytics</h3><p>Dogbase/ClickHouse 类方向说明数据库开始针对 machine-generated recursive workloads 设计。</p></div>
-<div class="card"><span class="tag research">偏前沿</span><h3>Lakehouse × Multimodal × Agent</h3><p>Iceberg/Paimon/Lance 逐渐不再是互斥的数据格式选择，而是统一数据生命周期中的不同层。</p></div>
-<div class="card"><span class="tag research">偏前沿</span><h3>Agent Control Plane</h3><p>MCP Gateway、Skill Registry、Policy、Trace、Evaluation、Budget 可能成为下一代数据平台的 Agent 管理面。</p></div>
-</div>
-</section>
+<div class="card"><span class="tag stable">短期可落地</span><h3>Governed Context</h3><p>Metric/term/lineage/permission 进入 Agent runtime context；Semantic Layer 从 BI 配套变成 Agent 基础设施。</p></div>
+<div class="card"><span class="tag stable">短期可落地</span><h3>Agent Durable Execution</h3><p>Scheduler 开始接管 retry、approval、state replay、idempotency，Agent 不再独占执行状态。</p></div>
+<div class="card"><span class="tag p1">中期观察</span><h3>OLAP → Change Stream</h3><p>Doris Changelog 类能力会推动“指标表也是事件源”，服务缓存、搜索、Agent context 和下游系统。</p></div>
+<div class="card"><span class="tag p1">中期观察</span><h3>Agent-native Analytics</h3><p>数据库优化目标从单 SQL latency 扩展到多轮 query chain、task cost 与 trace correlation。</p></div>
+<div class="card"><span class="tag research">偏前沿</span><h3>AI Dataset Infrastructure</h3><p>Lance 2.3 所代表的方向：同一份多模态数据同时承担 analytics、training、random access、versioning。</p></div>
+<div class="card"><span class="tag research">偏前沿</span><h3>Agent Control Plane</h3><p>MCP Gateway + Skill Registry + Context + Policy + Trace + Evaluation + Budget 逐渐形成独立平台层。</p></div>
+</div></section>
 
-<section class="reading">
-<div class="section-head"><h2>7. 推荐阅读 Top 5</h2><span class="sub">按阅读优先级</span></div>
+<section class="reading"><div class="section-head"><h2>7. 推荐阅读 Top 5</h2><span class="sub">按优先级</span></div>
 <div class="grid g2">
-<div class="card"><span class="rank">01 · P0</span><br><a class="title" href="https://flink.apache.org/2026/12/05/apache-flink-1.20.6-release-announcement/" target="_blank" rel="noopener noreferrer">Apache Flink 1.20.6 Release Announcement</a><div class="meta2">Apache Flink · 2026-12-05</div><p>与你现有 Flink 1.20 生产环境最直接相关；重点看 checkpoint、watermark、parallelism mismatch 与 SQL Gateway security。</p></div>
-<div class="card"><span class="rank">02 · P0</span><br><a class="title" href="https://clickhouse.com/blog/clickhouse-release-26-11" target="_blank" rel="noopener noreferrer">ClickHouse release 26.11</a><div class="meta2">ClickHouse · 2026-12-04</div><p>本周最重要的 OLAP 工程更新；建议重点看 JOIN optimizer、Iceberg、Parquet、Vortex 与资源治理。</p></div>
-<div class="card"><span class="rank">03 · P0</span><br><a class="title" href="https://www.datadoghq.com/blog/introducing-dogbase/" target="_blank" rel="noopener noreferrer">Introducing Dogbase: A high-performance analytical database for agents</a><div class="meta2">Datadog Engineering · 2026-12-10</div><p>理解 Agent 为什么需要不同于传统 BI 的数据访问模型：高并发、递归查询、低延迟、trace+business data 联合分析。</p></div>
-<div class="card"><span class="rank">04 · P0</span><br><a class="title" href="https://github.com/pydantic/pydantic-ai/releases/tag/v2.80.0" target="_blank" rel="noopener noreferrer">Pydantic AI v2.80.0 Security Release</a><div class="meta2">Pydantic AI · 2026-12-08</div><p>直接用来审查 MCP/Skill/Data Agent 的安全边界；尤其关注 credential、file URL、browser egress。</p></div>
-<div class="card"><span class="rank">05 · P1</span><br><a class="title" href="https://docs.databricks.com/aws/en/release-notes/product/2026/december" target="_blank" rel="noopener noreferrer">Databricks December 2026 Release Notes — Genie for Industries GA</a><div class="meta2">Databricks · 2026-12-10</div><p>重点不是 Genie 产品本身，而是 ontology + metrics + skills + connectors 作为 Agent context engine 的产品化方式。</p></div>
-</div>
-</section>
+<div class="card"><span class="tag p0">01 · P0</span><br><a class="title" href="https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai" target="_blank" rel="noopener noreferrer">Introducing Unity Ontology: the open, governed context layer for enterprise AI</a><div class="meta2">Databricks · 2026-12-16</div><p>本周最值得研究的 Agent × Data Platform 架构变化。重点看权限继承、MCP、Ontology Manager、provenance 和 open-source 数据模型。citeturn197874news2</p></div>
+<div class="card"><span class="tag p0">02 · P0</span><br><a class="title" href="https://www.lancedb.com/blog/lance-2-3" target="_blank" rel="noopener noreferrer">Introducing Lance 2.3: Pushing the Pareto Frontier for Multimodal AI</a><div class="meta2">LanceDB · 2026-12-17</div><p>适合判断多模态数据基础设施是否正在从“向量检索”走向统一 AI dataset storage。citeturn197874search11</p></div>
+<div class="card"><span class="tag p0">03 · P0</span><br><a class="title" href="https://flink.apache.org/2026/12/05/apache-flink-1.20.6-release-announcement/" target="_blank" rel="noopener noreferrer">Apache Flink 1.20.6 Release Announcement</a><div class="meta2">Apache Flink · 2026-12-05</div><p>对现有 Flink 1.20 生产环境最直接；优先看 checkpoint、watermark、source、parallelism mismatch 和安全修复。citeturn333921search0</p></div>
+<div class="card"><span class="tag p1">04 · P1</span><br><a class="title" href="https://airflow.apache.org/docs/apache-airflow-providers-common-ai/stable/changelog.html" target="_blank" rel="noopener noreferrer">Common AI Provider 1.3.0 Changelog</a><div class="meta2">Apache Airflow · 2026-12-08</div><p>重点研究 durable execution 如何把 Agent 的 tool call replay、retry、HITL 与调度器结合。citeturn366824search2</p></div>
+<div class="card"><span class="tag p1">05 · P1</span><br><a class="title" href="https://doris.apache.org/docs/dev/data-operate/incremental/overview/" target="_blank" rel="noopener noreferrer">Doris 5.0 Incremental Consumption Overview</a><div class="meta2">Apache Doris · 2026-12-15</div><p>如果你准备做 Data Agent / 智能运维，这是理解“数仓变化 → Agent context refresh”的关键材料。citeturn312833search4</p></div>
+</div></section>
 
-<section>
-<div class="section-head"><h2>8. 本周最值得亲自验证的一件事</h2><span class="sub">1–3 天 PoC</span></div>
-<div class="card">
-<h3>Data Platform Control Agent：Doris + Flink + MCP</h3>
-<p><b>目标：</b>让 Agent 完成“发现异常 → 查询上下文 → 分析根因 → 生成建议”，但不直接执行写操作。</p>
-<div class="code">Kafka lag / Flink alert
+<section><div class="section-head"><h2>8. 本周最值得亲自验证的一件事</h2><span class="sub">1–3 天 PoC</span></div>
+<div class="card"><h3>Data Platform Control Agent：Doris + Flink + MCP + Durable Execution</h3>
+<p><b>目标：</b>让 Agent 从 Flink/Kafka 告警开始，读取 Doris 指标与 Flink job/vertex 信息，完成根因分析和建议生成；第一阶段严格 read-only。</p>
+<div class="code">Kafka / Flink Alert
         ↓
-     Agent
+     Agent Task
         ↓
-  MCP Gateway
-   ┌────┴────┐
-   ↓         ↓
-Doris     Flink REST
-   ↓         ↓
-metrics   job/vertex
-   └────┬────┘
+ Context Layer ← Doris metrics / lineage
         ↓
- diagnosis + recommendation
+   MCP Gateway
+    ↙       ↘
+ Doris      Flink REST
+    ↘       ↙
+  Diagnosis + Recommendation
         ↓
- human approval (future)</div>
-<p><b>步骤：</b>① 只开放 6–10 个 read-only tools；② 准备 20 个真实异常样例；③ 强制每次工具调用带 task_id/user_id；④ 记录完整 trace；⑤ 对比人工根因分析。</p>
-<p><b>指标：</b>根因 Top-1/Top-3 accuracy、tool success rate、P95 diagnosis latency、SQL/tool calls per incident、上下文 token、误报/越权率。</p>
-<p><b>预期结论：</b>如果 Agent 能在不增加大量 SQL/tool fan-out 的情况下稳定定位 Top-3 根因，那么下一步再引入 Skill Registry、semantic memory 和受控 action；否则先优化 retrieval/context，不急于扩大工具面。</p>
-</div>
-</section>
+ Airflow Durable Execution
+        ↓
+ Human Approval（下一阶段）</div>
+<p><b>步骤：</b>① 选 20 个真实异常；② 只开放 6–10 个 read-only tools；③ 每次 tool call 带 task_id/user_id；④ 保存 model/tool replay state；⑤ 对比人工诊断。</p>
+<p><b>验证指标：</b>Top-1/Top-3 根因准确率、P95 诊断时延、tool calls/incident、SQL calls/incident、context freshness、重复 tool 执行率、越权拒绝率。</p>
+<p><b>预期结论：</b>若 Agent 能稳定达到可接受 Top-3 根因准确率且 fan-out 可控，则下一阶段再加入 Skill Registry、action tools、approval 和自动恢复；否则优先优化 context/retrieval，而不是继续增加工具。</p></div></section>
 
-<section>
-<div class="section-head"><h2>数据来源与筛选原则</h2></div>
-<div class="card note">
-本期优先使用 Apache Flink、Apache Spark、Apache Kafka、Apache Iceberg、Apache Airflow、ClickHouse、Apache Doris、Databricks、LanceDB、Pydantic AI 等官方发布/工程资料；对厂商自述的性能与客户结果明确视为“官方说法”，不当作独立基准。过滤融资、纯营销稿、重复转载和无实施细节内容。Kafka 与 Spark 本周没有足够高信息密度的新稳定版本，因此在雷达中保留为“负更新”提醒，而非为了凑数制造新闻。
-<br><br>本周更新时间：2026-12-11 09:00（Asia/Shanghai）。
-</div>
-</section>
+<section><div class="section-head"><h2>数据来源与筛选原则</h2></div>
+<div class="card" style="color:#667085;font-size:13px">
+本期优先使用 Apache Flink、Apache Spark、Apache Kafka、Apache Airflow、Apache Doris、ClickHouse、Databricks、LanceDB、Model Context Protocol 等官方 Release、官方技术文章、项目文档与工程资料。厂商自述 benchmark 只作为“官方结果”引用，不视为独立基准；纯融资/营销、重复转载和缺乏工程细节的内容降权或过滤。Kafka 本周没有新的高信息密度稳定主线，Spark 也没有足以改变生产决策的本周 GA，因此只保留版本状态提醒，不为凑数制造新闻。<br><br>
+本周更新时间：2026-12-18 09:00（Asia/Shanghai）。
+</div></section>
 
-<footer class="footer">
-固定站点：<a href="https://ningyanhui.github.io/ningyanhui/" target="_blank" rel="noopener noreferrer">ningyanhui.github.io/ningyanhui/</a> · Repository: ningyanhui/ningyanhui · master/index.html · .nojekyll
-</footer>
-</div>
-</body></html>
+<footer class="footer">固定站点：<a href="https://ningyanhui.github.io/ningyanhui/" target="_blank" rel="noopener noreferrer">ningyanhui.github.io/ningyanhui/</a> · Repository: ningyanhui/ningyanhui · master/index.html · .nojekyll</footer>
+</div></body></html>
