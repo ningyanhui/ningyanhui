@@ -1,118 +1,147 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>数据工程 × AI 技术前沿周报｜2026-12-25</title>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据工程 × AI 技术前沿周报｜2027-01-01</title>
 <style>
-:root{--bg:#f6f8fb;--card:#fff;--ink:#142033;--muted:#607087;--line:#e4e9f0;--blue:#2563eb;--violet:#7c3aed;--green:#059669;--amber:#d97706;--red:#dc2626}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1180px;margin:auto;padding:28px 20px 60px}.hero{background:linear-gradient(135deg,#111827,#263a68);color:#fff;border-radius:24px;padding:34px 36px;box-shadow:0 14px 40px #16213d22}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.7}.hero h1{font-size:34px;line-height:1.2;margin:10px 0}.hero p{margin:8px 0;color:#dbe5f5}.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.stat{padding:8px 12px;border:1px solid #ffffff2e;border-radius:999px;background:#ffffff12}.section{margin-top:28px}.section h2{font-size:22px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 16px #16213d08}.card h3{margin:8px 0;font-size:17px}.tag{display:inline-block;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:5px;background:#eef2ff;color:#4338ca}.p0{background:#fee2e2;color:#b91c1c}.p1{background:#ffedd5;color:#c2410c}.p2{background:#dcfce7;color:#047857}.facts{color:var(--muted);margin:6px 0}.why{margin:10px 0}.table{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px}.table table{width:100%;border-collapse:collapse;min-width:820px}.table th,.table td{padding:12px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.table th{background:#f8fafc;font-size:12px;color:#536176}.rank{font-weight:800}.quote{border-left:4px solid var(--blue);background:#eff6ff;padding:14px 16px;border-radius:8px}.arch{background:#111827;color:#dbeafe;border-radius:16px;padding:18px;overflow:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}@media(max-width:760px){.grid,.two{grid-template-columns:1fr}.hero{padding:26px 22px}.hero h1{font-size:27px}.wrap{padding:18px 13px 40px}}
-</style></head><body><main class="wrap">
-<header class="hero"><div class="eyebrow">DATA ENGINEERING × AI · WEEKLY RADAR</div><h1>数据工程 × AI 技术前沿周报</h1><p>2026-12-25 · 第 13 期 · 生产价值优先筛选</p>
-<div class="stats"><span class="stat">10 项高价值更新</span><span class="stat">P0 4 项</span><span class="stat">Agent × Data Platform</span><span class="stat">Semantic Context</span><span class="stat">Realtime / OLAP / MCP</span></div></header>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#64748b;--line:#e5eaf1;--blue:#2563eb;--violet:#7c3aed;--green:#059669;--amber:#d97706;--red:#dc2626;--dark:#101827}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1180px;margin:auto;padding:24px 18px 56px}
+.hero{background:linear-gradient(135deg,#0f172a,#263b72);color:#fff;border-radius:24px;padding:34px 36px;box-shadow:0 16px 45px #0f172a22}
+.eyebrow{font-size:11px;letter-spacing:.18em;opacity:.7}.hero h1{font-size:35px;line-height:1.2;margin:10px 0}.hero p{margin:8px 0;color:#dbe5f5}
+.stats{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.stat{padding:7px 12px;border:1px solid #ffffff2e;border-radius:999px;background:#ffffff12;font-size:13px}
+.section{margin-top:28px}.section h2{font-size:22px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 16px #16213d08}
+.card h3{margin:7px 0;font-size:17px}.facts{color:var(--muted);margin:6px 0}.tag{display:inline-block;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:750;margin-right:5px;background:#eef2ff;color:#4338ca}.p0{background:#fee2e2;color:#b91c1c}.p1{background:#ffedd5;color:#c2410c}.p2{background:#dcfce7;color:#047857}.new{background:#dbeafe;color:#1d4ed8}
+.table{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px}.table table{width:100%;border-collapse:collapse;min-width:960px}.table th,.table td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.table th{background:#f8fafc;font-size:12px;color:#536176}
+.quote{border-left:4px solid var(--blue);background:#eff6ff;padding:14px 16px;border-radius:8px}.arch{background:#0b1220;color:#dbeafe;border-radius:16px;padding:18px;overflow:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
+.reading{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.read{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.read .n{font-weight:800;color:var(--blue)}
+.footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media(max-width:760px){.grid,.reading{grid-template-columns:1fr}.hero{padding:26px 21px}.hero h1{font-size:28px}.wrap{padding:16px 12px 40px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="hero">
+<div class="eyebrow">DATA ENGINEERING × AI · WEEKLY RADAR</div>
+<h1>数据工程 × AI 技术前沿周报</h1>
+<p>2027-01-01 · 第 14 期 · 生产价值优先筛选</p>
+<div class="stats">
+<span class="stat">9 项高价值更新</span><span class="stat">P0 4 项</span><span class="stat">Agent × Kafka</span><span class="stat">Context Plane</span><span class="stat">Flink 2.4</span><span class="stat">AI Dataset</span>
+</div>
+</header>
 
-<section class="section"><h2>1. 本周执行摘要</h2><div class="grid">
-<div class="card"><b>① ClickHouse 26.12 已成为本周最明确的新版本动作</b><p class="facts">12/17 release call：134 features、372 performance optimizations、772 fixes；新增结构化 changelog 表等能力。</p></div>
-<div class="card"><b>② Agent 的核心竞争点继续从“模型”向“Context Plane”迁移</b><p class="facts">Unity Ontology 将业务语义、Metric Views、权限、来源与 MCP 接入统一进 Catalog。</p></div>
-<div class="card"><b>③ Agent 正在进入调度系统的执行语义</b><p class="facts">Airflow Common AI 1.3.0 默认启用 durable execution，失败重试可 replay 已完成的 model/tool call。</p></div>
-<div class="card"><b>④ Flink 生产线本周没有新的稳定版发布，但 1.20.6/2.2.2/2.3.1 仍是应优先回归的基线</b><p class="facts">12/5–12/9 已连续发布 bug-fix releases；本周更值得看的是 Confluent 对 Flink PTF embedding batching 的工程实践。</p></div>
-</div><p class="quote"><b>趋势判断：</b>数据平台正在从“给 Agent 提供数据”升级为“给 Agent 提供可治理的上下文、工具、执行状态与反馈闭环”。</p></section>
+<section class="section"><h2>1. 本周执行摘要</h2>
+<div class="grid">
+<div class="card"><b>① Kafka 正在从“事件总线”变成 Agent 的实时触发面</b><p class="facts">12/29 阿里云公开 Kafka Streaming Agent：SQL 过滤事件、调用 Agent、通过预授权 MCP 查询实时系统，再把结果写回 Kafka。</p></div>
+<div class="card"><b>② Text-to-SQL 的研究重点开始转向“Agent 驱动的实验闭环”</b><p class="facts">12/29 的 AutoResearch-SQL 研究显示，允许 Agent 根据验证结果动态调整实验，比固定方案更稳定地产生收益。</p></div>
+<div class="card"><b>③ Flink 2.4 已把 changelog、PTF、state inspection 与 Python DataFrame 往生产能力推进</b><p class="facts">12/22 发布 2.4.0；对实时 Agent、增量数据处理和复杂状态逻辑尤其值得关注。</p></div>
+<div class="card"><b>④ AI 数据基础设施继续向“一份数据服务多种 workload”演进</b><p class="facts">Lance 2.3 用同一存储表示兼顾分析 scan、训练 batch 和随机读取，减少重复数据副本。</p></div>
+</div>
+<p class="quote"><b>趋势判断：</b>真正值得跟进的方向正在从“LLM 能不能写 SQL”转向“事件 → Context → Tool → Execution → Evidence → Human/自动动作”的完整数据平台闭环。</p>
+</section>
 
-<section class="section"><h2>2. 本周技术雷达</h2><div class="table"><table><thead><tr><th>级别</th><th>方向</th><th>技术/项目</th><th>本周变化</th><th>成熟度</th><th>落地动作</th></tr></thead><tbody>
-<tr><td><span class="tag p0">P0</span></td><td>OLAP</td><td>ClickHouse 26.12</td><td>12/17 发布说明：134 features、372 perf、772 fixes；changelog table 化。</td><td>Stable</td><td>在 26.8 LTS 上做兼容性与 Agent workload benchmark</td></tr>
-<tr><td><span class="tag p0">P0</span></td><td>Agent/Data Governance</td><td>Unity Ontology</td><td>12/16 发布；Ontology + Catalog + MCP/API + provenance + permissions。</td><td>GA / OSS</td><td>研究 Semantic Layer → Agent Context 的最小实现</td></tr>
-<tr><td><span class="tag p0">P0</span></td><td>Agent/Scheduler</td><td>Airflow Common AI 1.3</td><td>12/8 发布；durable execution 默认开启，retry replay tool/model results。</td><td>Production</td><td>把 Agent loop 纳入 DAG 状态与审计模型</td></tr>
-<tr><td><span class="tag p0">P0</span></td><td>AI Data Infra</td><td>Lance 2.3</td><td>12/17 stable；稀疏 tensor、token、embedding、图片随机读取与 S3 访问优化。</td><td>Stable</td><td>多模态数据/训练集场景做真实数据 PoC</td></tr>
-<tr><td><span class="tag p1">P1</span></td><td>Flink</td><td>Flink 1.20.6 / 2.2.2 / 2.3.1</td><td>12/5–12/9 连续 bug-fix releases；1.20.6 修复 56 项。</td><td>Stable</td><td>现有 Flink 1.20 生产回归升级</td></tr>
-<tr><td><span class="tag p1">P1</span></td><td>Flink × LLM</td><td>Embedding batching with PTF</td><td>12/21 Confluent 发布工程实践：用 Flink Process Table Function 批量 embedding request，并处理 state/timer/watermark。</td><td>Engineering practice</td><td>验证 1–5s 实时治理 Agent 的微批 embedding</td></tr>
-<tr><td><span class="tag p1">P1</span></td><td>Kafka</td><td>WarpStream storage/read path</td><td>12/22 两篇深度文章：load balancer 后保持 data locality；高 fan-out read 降本 43%。</td><td>Production practice</td><td>关注 Kafka/S3 架构下跨区读取与缓存策略</td></tr>
-<tr><td><span class="tag p1">P1</span></td><td>Doris</td><td>Doris 5.0 Changelog / IVM / Table Stream</td><td>12 月仍处 preview；可将 Doris 表变更通过 Changelog/Table Stream 暴露给 Flink。</td><td>Experimental</td><td>做“指标变更→Agent Context refresh”PoC</td></tr>
-<tr><td><span class="tag p2">P2</span></td><td>Spark</td><td>Spark 4.3 Real-Time Mode</td><td>4.3 已引入 stateful Real-Time Mode、pipelined shuffle、SCD2 Auto CDC；本周无新稳定版。</td><td>Stable</td><td>作为 Flink 替代/补充路线做基准测试</td></tr>
-<tr><td><span class="tag p2">P2</span></td><td>MCP / Skill</td><td>MCP + Agent Gateway Governance</td><td>本周高质量实践仍集中在权限、审计、工具边界与 replay，而非协议功能堆叠。</td><td>Emerging</td><td>建设 read-only MCP Gateway + policy/audit baseline</td></tr>
-</tbody></table></div></section>
+<section class="section"><h2>2. 本周技术雷达</h2>
+<div class="table"><table><thead><tr><th>级别</th><th>方向</th><th>技术/项目</th><th>本周变化</th><th>成熟度</th><th>为什么重要 / 建议动作</th></tr></thead><tbody>
+<tr><td><span class="tag p0">P0</span></td><td>Kafka × Agent</td><td>Alibaba Cloud Streaming Agent</td><td>12/29：Agent SQL 直接绑定 Kafka 流；可调用预授权 MCP、Embedding/RAG，并把证据/结果写回 Topic。</td><td>工程产品</td><td>非常接近“事件驱动 Data Agent”。建议做 Kafka → Agent → Kafka read-only PoC。</td></tr>
+<tr><td><span class="tag p0">P0</span></td><td>Text-to-SQL</td><td>AutoResearch-SQL</td><td>12/29：用 Agent 自主提出、执行、评估和修正 Text-to-SQL 模型改进实验。</td><td>论文 / Research</td><td>把评估从单次 SQL accuracy 推向“实验闭环收益”。值得建立内部 Agent Eval Loop。</td></tr>
+<tr><td><span class="tag p0">P0</span></td><td>Flink</td><td>Flink 2.4.0</td><td>12/22：更强 changelog conversion、PTF、state inspection、Python DataFrame、LATERAL SNAPSHOT。</td><td>Stable</td><td>下一代 Flink 基线。先做 1.20 → 2.4 compatibility matrix，再评估生产迁移。</td></tr>
+<tr><td><span class="tag p0">P0</span><td>AI Data Infra</td><td>Lance 2.3</td><td>12/17 stable：token/embedding/tensor/image 存储优化，分析、训练、随机读取共享一份 representation。</td><td>Stable</td><td>多模态/训练数据场景很值得 PoC；重点测 S3 成本、随机读和 dataset version。</td></tr>
+<tr><td><span class="tag p1">P1</span></td><td>OLAP / AI</td><td>ClickHouse 2026 engineering review</td><td>12/31：全年 474 feature PR、5,333 bug fixes、1,808 performance optimizations；官方还披露 coding agent 已成为重要贡献者。</td><td>Production</td><td>不是新版本，但能看清 AI-assisted engineering 对数据库迭代速度的实际影响；值得研究 Agent coding workflow。</td></tr>
+<tr><td><span class="tag p1">P1</span></td><td>Flink × LLM</td><td>Embedding batching with PTF</td><td>12/21：用 Flink state/timer/watermark 将单条 embedding 请求聚合成 micro-batch。</td><td>工程实践</td><td>与你的实时治理 Agent 1–5s 目标高度匹配。建议直接 benchmark batch=8/32/64。</td></tr>
+<tr><td><span class="tag p1">P1</span></td><td>Agent × Scheduler</td><td>Airflow Common AI 1.3</td><td>12/8：durable execution 默认开启，已完成的 model/tool call 可在 retry 时 replay。</td><td>Production</td><td>把 Agent loop 纳入调度器状态、重试、审计和人工审批模型。</td></tr>
+<tr><td><span class="tag p1">P1</span></td><td>Agent Governance</td><td>Unity Ontology / Unity Gateway</td><td>Ontology 已形成 governed context layer；最新 roadmap 继续推进 MCP、model provider、budget、ABAC 等统一治理。</td><td>GA / Evolving</td><td>重点研究 Context Plane + MCP Gateway + Budget/Policy 的组合，不必照搬产品。</td></tr>
+<tr><td><span class="tag p2">P2</span></td><td>Kafka / Platform</td><td>Kafka 4.4.1 release train</td><td>本周没有稳定版发布；4.4.1 仍处 bug-fix release planning，code freeze 曾计划 12/16。</td><td>Maintenance</td><td>不追新闻。继续以 4.4.0 为生产基线，关注 4.4.1 RC 后再回归。</td></tr>
+</tbody></table></div>
+</section>
 
-<section class="section"><h2>3. 深度分析</h2><div class="grid">
-<article class="card"><span class="tag p0">P0</span><h3>ClickHouse 26.12：把版本升级从“功能追踪”转成“Agent workload benchmark”</h3><p><b>变化：</b>12/17 发布说明显示 134 features、372 性能优化、772 fixes，并把 changelog 本身做成可查询表。</p><p><b>为什么重要：</b>Agent 会产生高 fan-out、重复查询、探索式 SQL；数据库评价指标应从 QPS 转向 successful task cost、P95 task latency、SQL/tool calls。</p><p><b>建议路径：</b>以现有 Doris/ClickHouse 数据集构造 100 个真实问题，限制每题 10 次 tool/SQL 调用，对比 26.8 LTS 与 26.12。</p><p><b>风险：</b>26.12 不是长期支持基线；生产升级要优先走兼容性回归。</p></article>
-<article class="card"><span class="tag p0">P0</span><h3>Unity Ontology：Semantic Layer 正在成为 Agent Context Plane</h3><p><b>变化：</b>12/16，Databricks 将 Genie Ontology 演进为 Unity Ontology，开源于 Unity Catalog OSS，并提供 MCP/API、provenance、权限继承和 Ontology Manager。</p><p><b>核心创新：</b>业务语义不再是 Agent 私有 prompt/RAG，而是和数据资产共享 governance boundary。</p><p><b>建议路径：</b>为核心主题域建立 Domain → Metric → Business Term → Table → Sample SQL → Permission 的 context graph，再通过 MCP 提供检索。</p><p><b>关键指标：</b>answer accuracy、context freshness、permission leakage、token/task、source traceability。</p></article>
-<article class="card"><span class="tag p0">P0</span><h3>Airflow Common AI 1.3：Agent retry 开始拥有“执行语义”</h3><p><b>变化：</b>12/8 起 durable execution 默认开启；完成的 model response/tool call 会记录，retry 时 replay 而不是重复调用。</p><p><b>平台意义：</b>这把 Agent loop 的中间状态从应用内存提升到调度系统 state store，直接影响成本、幂等性和审计。</p><p><b>建议：</b>将 Flink diagnosis Agent 封装成可 retry 的 Airflow task；只让 read-only 工具自动 replay，实时性敏感工具显式重新执行。</p></article>
-<article class="card"><span class="tag p0">P0</span><h3>Lance 2.3：统一分析、训练与随机读取的数据副本</h3><p><b>变化：</b>12/17 stable；官方 benchmark 报告 sparse tensors、tokens、embeddings、images 的空间与 S3 scan/random-read 改善。</p><p><b>工程意义：</b>多模态数据基础设施不必再维护“分析副本 + training shard + vector store”三套数据。</p><p><b>PoC：</b>选 1 个视频/图片数据集，比较 Parquet + vector store + training shards 与 Lance 2.3 单数据集路径的 storage、scan、random take、dataset versioning。</p></article>
-<article class="card"><span class="tag p1">P1</span><h3>Flink PTF embedding batching：实时 Agent 的“模型调用层”可以进入流处理拓扑</h3><p><b>变化：</b>12/21 Confluent 发布工程实践，展示使用 Process Table Function 批量 embedding 请求，并处理 state、timer、watermark。</p><p><b>工程价值：</b>适合你关注的 1–5 秒治理 Agent：把单条 LLM/embedding call 改成受时间窗/数量窗控制的 micro-batch，降低请求开销与模型端压力。</p><p><b>验证：</b>batch size 1/8/32/64，对比 TTFT、records/s、P95 end-to-end latency、checkpoint size。</p></article>
-<article class="card"><span class="tag p1">P1</span><h3>WarpStream：Kafka storage/read path 的高 fan-out 成本优化</h3><p><b>变化：</b>12/22 发布两篇工程文章：load balancer 场景保持 producer data locality，以及通过 storage format + distributed file cache 让 reads 成本下降 43%。</p><p><b>工程意义：</b>当 Kafka/对象存储被大量 Agent、回放、分析任务读取时，网络与 object-store request cost 会成为瓶颈。</p><p><b>建议：</b>关注 S3-backed Kafka 的 cache locality、fetch fan-out、跨区网络和 replay workload。</p></article>
+<section class="section"><h2>3. 深度分析</h2>
+<div class="grid">
+<div class="card"><h3><span class="tag p0">P0</span> Kafka → Streaming Agent</h3><p><b>变化：</b>Kafka 事件可以直接成为 Agent invocation 的触发器，而不是等用户主动提问。</p><p><b>架构影响：</b>建议把 SQL 规则放在 Agent 前面，先过滤低价值事件；Agent 只获得必要字段，并通过最小权限 MCP 补齐实时证据。</p><p><b>适用：</b>告警调查、工单分类、订单异常、实时内容审核、数据质量事件。</p><p><b>风险：</b>模型调用成本、重复事件、幂等、证据时效、工具越权。</p><p><b>PoC：</b>Kafka alert topic → rule filter → Agent → Doris/Flink read-only MCP → result topic；测事件到结论 P95、Agent cost/event、证据完整率。</p></div>
+
+<div class="card"><h3><span class="tag p0">P0</span> AutoResearch-SQL：让 Text-to-SQL 自己“做实验”</h3><p><b>变化：</b>Agent 不只生成 SQL，而是负责提出实验、训练/评估、根据成本和结果动态修改计划。</p><p><b>核心启示：</b>Data Agent 的 Evaluation Plane 可以从“答案正确率”升级到“持续实验 + error analysis + regression”。</p><p><b>工程落地：</b>把 schema retrieval、SQL generation、execution、result checker、error taxonomy、benchmark runner 做成可编排 Skill。</p><p><b>PoC：</b>50 个真实业务问题 + 3 个 SQL agent strategy，记录 success rate、repair rate、tool calls、latency、cost。</p></div>
+
+<div class="card"><h3><span class="tag p0">P0</span> Flink 2.4：更适合下一代实时数据 Agent</h3><p><b>变化：</b>2.4 强化 changelog、PTF、state inspection，并引入 Python DataFrame API。</p><p><b>为什么重要：</b>PTF 可以承载比 SQL/UDF 更复杂的 stateful AI pre/post-processing；state inspection 又降低长生命周期实时 Agent 的运维黑盒。</p><p><b>实施路径：</b>先在非生产环境跑 Kafka → Flink 2.4 → OBS/Doris；再验证 savepoint/restore、rescale、watermark、connector compatibility。</p><p><b>边界：</b>2.4 是新主线，不应因为新 API 就直接替换现有 1.20；先建立回归矩阵。</p></div>
+
+<div class="card"><h3><span class="tag p1">P1</span> Lance 2.3：AI Dataset 不再只是 Vector DB</h3><p><b>变化：</b>同一份对象存储数据可同时用于 scan、training batch、random example access；token/embedding/tensor/image 编码均有针对性优化。</p><p><b>工程价值：</b>减少“Parquet 分析副本 + WebDataset 训练副本 + Vector store 副本”的数据复制。</p><p><b>PoC：</b>选 1 个视频/图片或 embedding 数据集，比较 Parquet/WebDataset/Lance 的 storage bytes、S3 GET、random-read P95、batch throughput。</p></div>
+
+<div class="card"><h3><span class="tag p1">P1</span> Agent × Scheduler：Durable Execution</h3><p><b>变化：</b>Agent 的 model/tool call 可以形成可恢复的执行状态。</p><p><b>架构意义：</b>Agent 不应只是应用进程里的 while-loop；失败后要能 checkpoint/replay，并把人工审批、预算、审计纳入 workflow。</p><p><b>建议：</b>先做 read-only tools；第二阶段再开放 action tools，并要求 human approval。</p></div>
+
+<div class="card"><h3><span class="tag p1">P1</span> Semantic Context Plane</h3><p><b>变化：</b>Unity Ontology 将业务语义、数据权限、provenance 与 Agent context 绑定，Unity Gateway 继续向 MCP/model/budget governance 扩展。</p><p><b>工程启示：</b>内部 Data Agent 可以抽象出 Business Term、Metric、Schema、Lineage、Permission、Example SQL 六类 context object。</p><p><b>目标：</b>让 SQL Agent 先“理解企业”，再“生成 SQL”，而不是单纯增加 prompt。</p></div>
+</div>
+</section>
+
+<section class="section"><h2>4. 优先试点 Top 5</h2>
+<div class="grid">
+<div class="card"><span class="tag p0">P0</span><h3>Kafka → Data Agent → Kafka</h3><p><b>为什么现在：</b>事件驱动 Agent 已有明确工程路径。<br><b>PoC：</b>告警 topic + 只读 MCP + result topic。<br><b>指标：</b>event→answer P95、cost/event、evidence coverage、duplicate rate。</p></div>
+<div class="card"><span class="tag p0">P0</span><h3>Flink 2.4 迁移回归</h3><p><b>为什么现在：</b>2.4 已成为最新稳定主线。<br><b>PoC：</b>复制 1 个现有 Kafka→OBS/Doris Job。<br><b>指标：</b>checkpoint、recovery、backpressure、lag catch-up、state size。</p></div>
+<div class="card"><span class="tag p0">P0</span><h3>Text-to-SQL Evaluation Loop</h3><p><b>为什么现在：</b>研究开始验证 Agent 自适应实验。<br><b>PoC：</b>50 个真实问题 + SQL repair + benchmark。<br><b>指标：</b>answer correctness、repair rate、tool calls、cost。</p></div>
+<div class="card"><span class="tag p1">P1</span><h3>Doris/Flink Context Refresh</h3><p><b>为什么现在：</b>把实时指标变化变成 Agent context freshness。<br><b>PoC：</b>指标表变化 → stream → context cache。<br><b>指标：</b>source→context P95、staleness、refresh throughput。</p></div>
+<div class="card"><span class="tag p1">P1</span><h3>Lance 2.3 Dataset Benchmark</h3><p><b>为什么现在：</b>多模态数据可以减少副本。<br><b>PoC：</b>选真实 embedding/image 数据集。<br><b>指标：</b>GB、S3 GET、random read P95、training batch/s。</p></div>
 </div></section>
 
-<section class="section"><h2>4. 优先试点 Top 5</h2><div class="two">
-<div class="card"><span class="tag p0">P0</span><h3>Flink 1.20.6 回归升级</h3><p>原因：官方推荐升级，且修复 watermark、SQL Gateway、checkpoint 等生产相关问题。</p><p><b>指标：</b>lag catch-up、checkpoint P95、restart recovery、watermark correctness、CPU/network。</p></div>
-<div class="card"><span class="tag p0">P0</span><h3>Semantic Context Layer</h3><p>把业务术语、Metric、schema、权限、样例 SQL 聚合成可治理 context，并通过 MCP read-only 暴露。</p><p><b>指标：</b>Text-to-SQL success、answer accuracy、token/task、permission leakage、provenance。</p></div>
-<div class="card"><span class="tag p0">P0</span><h3>Agent × Airflow Durable Execution</h3><p>让诊断 Agent 成为 DAG task；测试失败恢复时 model/tool call replay。</p><p><b>指标：</b>retry cost、duplicate tool calls、state recovery、audit completeness。</p></div>
-<div class="card"><span class="tag p1">P1</span><h3>Doris Changelog → Agent Context</h3><p>Doris 指标变化进入 Flink，再增量刷新 Agent context，而非每次全量重查。</p><p><b>指标：</b>source-to-context freshness、update throughput、context hit rate。</p></div>
-<div class="card"><span class="tag p1">P1</span><h3>Flink Embedding Micro-batch</h3><p>1–3 天完成；用 PTF 做 1/8/32/64 batch，对比单条请求。</p><p><b>指标：</b>TTFT、P95 E2E、embedding QPS、checkpoint size、cost/1M records。</p></div>
+<section class="section"><h2>5. 架构演进视角</h2>
+<pre class="arch">                         Event / User
+                              │
+                    ┌─────────▼─────────┐
+                    │     Data Agent    │
+                    │ plan / reason / QA│
+                    └─────────┬─────────┘
+                              │
+                       Skill / MCP
+                              │
+                ┌─────────────▼─────────────┐
+                │      Agent Control Plane   │
+                │ Policy · Budget · Audit    │
+                │ Replay · Evaluation       │
+                └─────────────┬─────────────┘
+                              │
+                ┌─────────────▼─────────────┐
+                │        Context Plane      │
+                │ Metric · Ontology · SQL   │
+                │ Lineage · Permission      │
+                │ Evidence · Memory         │
+                └─────────────┬─────────────┘
+                              │
+        ┌─────────────────────┼─────────────────────┐
+        ▼                     ▼                     ▼
+      Kafka                  Flink              Doris/CH
+   event trigger        stateful compute       OLAP/context
+        │                     │                     │
+        └─────────────────────┼─────────────────────┘
+                              ▼
+                    Lakehouse / AI Dataset
+                    Iceberg · Paimon · Lance</pre>
+<p class="quote"><b>架构判断：</b>Data Platform 的下一层不是“再加一个 Agent UI”，而是把 Context、Tool、Policy、Execution State、Evidence 纳入平台级治理。</p>
+</section>
+
+<section class="section"><h2>6. 趋势判断：未来 1–3 个月</h2>
+<div class="grid">
+<div class="card"><span class="tag new">短期可落地</span><h3>事件驱动 Agent</h3><p>Kafka/Flink 事件直接触发 Agent，Agent 再用 MCP 获取实时证据；适合数据质量、告警、运维。</p></div>
+<div class="card"><span class="tag new">短期可落地</span><h3>Agent Evaluation Plane</h3><p>从 SQL accuracy 走向 benchmark、error taxonomy、repair、regression、cost 与 evidence coverage。</p></div>
+<div class="card"><span class="tag p1">中期观察</span><h3>Context Plane</h3><p>Semantic Layer、Metric、Lineage、Permission 与 MCP 工具逐步统一，成为 Data Agent 的基础设施。</p></div>
+<div class="card"><span class="tag p1">中期观察</span><h3>Agent-native Runtime</h3><p>Scheduler 开始提供 durable execution、replay、approval、budget 等 Agent 原生执行能力。</p></div>
+<div class="card"><span class="tag p2">前沿研究</span><h3>AI Dataset Infrastructure</h3><p>分析、检索、训练、随机读取共用数据表示，Lance 等格式会与传统 lakehouse 存储层竞争边界。</p></div>
 </div></section>
 
-<section class="section"><h2>5. 架构演进视角</h2><div class="arch">Human / Application
-        │
-        ▼
-┌──────────────────────┐
-│ Data / O&M Agent     │
-│ Plan → Tool → Verify │
-└──────────┬───────────┘
-           │ MCP / Skill
-┌──────────▼───────────┐
-│ Agent Control Plane  │
-│ Policy · Budget      │
-│ Audit · Replay · Eval│
-└──────────┬───────────┘
-           │
-┌──────────▼────────────────────────────────────┐
-│ Context Plane                                 │
-│ Semantic Terms · Metrics · Lineage · Memory  │
-│ Provenance · Permissions · Freshness          │
-└──────────┬────────────────────────────────────┘
-           │
-   ┌───────┼───────────┬───────────┐
-   ▼       ▼           ▼           ▼
- Doris   ClickHouse   Flink/Kafka  Airflow
-   │       │           │           │
-   └───────┴──────┬────┴───────────┘
-                  ▼
-        Lakehouse / Object Storage</div>
-<p class="quote"><b>关键变化：</b>Data Platform 不再只是 Agent 的 Data Plane；它正在同时成为 Context Plane、Execution Plane 和 Control Plane。</p></section>
-
-<section class="section"><h2>6. 趋势判断（未来 1–3 个月）</h2><div class="grid">
-<div class="card"><span class="tag p0">短期可落地</span><h3>Semantic Context + MCP Governance</h3><p>企业会把业务语义、权限、指标、lineage 与 MCP tool access 统一治理。</p></div>
-<div class="card"><span class="tag p0">短期可落地</span><h3>Agent Durable Execution</h3><p>Agent retry、replay、human approval、audit 将越来越像传统 workflow 的一等能力。</p></div>
-<div class="card"><span class="tag p1">中期观察</span><h3>Incremental Context Refresh</h3><p>Doris Changelog / Flink changelog → Agent memory/context，减少全量检索和重复 SQL。</p></div>
-<div class="card"><span class="tag p1">中期观察</span><h3>Agent-native OLAP Workload</h3><p>数据库优化目标从 QPS/SQL latency 扩展到 task-level cost、fan-out 和 tool-call locality。</p></div>
-<div class="card"><span class="tag p2">前沿</span><h3>Multimodal Dataset as a First-class Data Platform Asset</h3><p>Lance 等格式把训练、检索、分析、随机读取和版本治理逐步统一。</p></div>
+<section class="section"><h2>7. 推荐阅读</h2>
+<div class="reading">
+<div class="read"><div class="n">01 · P0</div><h3><a href="https://www.alibabacloud.com/blog/alibaba-cloud-kafka-launches-streaming-agent-ai-gets-to-work-as-soon-as-messages-arrive_603938" target="_blank" rel="noopener noreferrer">Kafka Streaming Agent</a></h3><p>Alibaba Cloud · 2026-12-29</p><p>最贴近“Kafka → Agent → MCP → 数据平台”的生产架构，优先看触发、证据和结果回写。</p></div>
+<div class="read"><div class="n">02 · P0</div><h3><a href="https://arxiv.org/abs/2612.41495" target="_blank" rel="noopener noreferrer">AutoResearch-SQL</a></h3><p>arXiv · 2026-12-29</p><p>研究 Agent 如何把 Text-to-SQL 从一次性生成变成可反馈、可迭代的实验系统。</p></div>
+<div class="read"><div class="n">03 · P0</div><h3><a href="https://flink.apache.org/2026/12/22/apache-flink-2.4.0-release-announcement/" target="_blank" rel="noopener noreferrer">Apache Flink 2.4.0</a></h3><p>Apache Flink · 2026-12-22</p><p>重点看 changelog、PTF、state inspection 与 Python DataFrame 对实时数据平台的影响。</p></div>
+<div class="read"><div class="n">04 · P1</div><h3><a href="https://www.lancedb.com/blog/lance-2-3" target="_blank" rel="noopener noreferrer">Lance 2.3</a></h3><p>LanceDB · 2026-12-17</p><p>研究“一份 AI Dataset 同时服务分析、训练和随机读取”的存储层路径。</p></div>
+<div class="read"><div class="n">05 · P1</div><h3><a href="https://clickhouse.com/blog/clickhouse-releases-in-numbers-2026" target="_blank" rel="noopener noreferrer">ClickHouse 2026 Releases in Numbers</a></h3><p>ClickHouse · 2026-12-31</p><p>除了性能数据，更值得看 AI coding agent 对数据库工程吞吐和缺陷修复节奏的影响。</p></div>
 </div></section>
 
-<section class="section"><h2>7. 推荐阅读</h2><div class="grid">
-<div class="card"><div class="rank">01 · P0</div><h3><a target="_blank" rel="noopener noreferrer" href="https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai">Introducing Unity Ontology</a></h3><p>Databricks · 2026-12-16</p><p>推荐理由：最值得研究的“Semantic Layer → Agent Context Plane”架构样本。</p></div>
-<div class="card"><div class="rank">02 · P0</div><h3><a target="_blank" rel="noopener noreferrer" href="https://presentations.clickhouse.com/2026-release-26.12/">ClickHouse 26.12 Release Call</a></h3><p>ClickHouse · 2026-12-17</p><p>推荐理由：新版本最完整的工程变化入口，尤其适合关注 OLAP + Agent workload。</p></div>
-<div class="card"><div class="rank">03 · P0</div><h3><a target="_blank" rel="noopener noreferrer" href="https://airflow.apache.org/docs/apache-airflow-providers-common-ai/1.3.0/changelog.html">Airflow Common AI 1.3.0</a></h3><p>Apache Airflow · 2026-12-08</p><p>推荐理由：直接回答 Agent 如何获得 durable execution、retry replay 与调度语义。</p></div>
-<div class="card"><div class="rank">04 · P0</div><h3><a target="_blank" rel="noopener noreferrer" href="https://www.lancedb.com/blog/lance-2-3">Introducing Lance 2.3</a></h3><p>LanceDB · 2026-12-17</p><p>推荐理由：多模态数据基础设施开始出现可量化的统一存储收益。</p></div>
-<div class="card"><div class="rank">05 · P1</div><h3><a target="_blank" rel="noopener noreferrer" href="https://developer.confluent.io/blog/">Confluent Developer Blog：Flink embedding batching / WarpStream</a></h3><p>Confluent · 2026-12-21/22</p><p>推荐理由：最贴近实时 Agent 与 Kafka/Flink 生产工程的两篇本周实践。</p></div>
+<section class="section"><h2>8. 本周最值得亲自验证的一件事</h2>
+<div class="card"><h3>1–3 天 PoC：Kafka → Flink/Doris → Data Agent</h3>
+<p><b>目标：</b>让一个真实数据平台告警从 Kafka 事件自动进入 Agent，由 Agent 只读查询 Doris/Flink 获取证据，输出可审计结论并写回 Kafka。</p>
+<p><b>步骤：</b>① 选 20 个真实/脱敏告警；② SQL 规则过滤；③ 暴露 5–8 个 read-only MCP tools；④ Agent 生成 diagnosis + evidence；⑤ 写回 result topic；⑥ 与人工结论对比。</p>
+<p><b>关键指标：</b>Top-3 根因准确率、event→answer P95、tool calls/incident、cost/incident、evidence coverage、越权拒绝率、重复事件率。</p>
+<p><b>预期结论：</b>如果准确率和延迟可接受，再增加 durable execution、human approval 和 action tools；否则优先优化 Context Plane，而不是继续换模型。</p>
 </div></section>
 
-<section class="section"><h2>8. 本周最值得亲自验证的一件事</h2><div class="card"><h3>Data Platform Control Agent：Doris + Flink + MCP + Airflow</h3>
-<p><b>目标：</b>对真实 Flink/Kafka 异常实现 read-only 自动诊断，并验证 Agent 的 context、tool、retry 和审计闭环。</p>
-<div class="arch">Kafka Lag / Flink Alert
-        ↓
-Data Agent
-        ↓
-Semantic Context
-  ├─ Doris Metrics
-  ├─ Lineage / Schema
-  └─ Historical Incidents
-        ↓
-MCP Gateway (read-only)
-  ├─ Doris SQL
-  └─ Flink REST
-        ↓
-Diagnosis → Evidence → Recommendation
-        ↓
-Airflow Durable Task → Human Approval</div>
-<p><b>1–3 天步骤：</b>准备 20 个真实异常案例 → 建 6–10 个 read-only tools → 接入指标/历史案例 → 做 Top-1/Top-3 根因评估 → 注入失败重试 → 检查 replay 与审计。</p>
-<p><b>核心指标：</b>Top-3 root-cause accuracy、P95 diagnosis latency、tool calls/incident、tokens/incident、context freshness、permission denial accuracy、audit coverage。</p>
-<p><b>预期结论：</b>若 read-only 闭环稳定，再增加 Skill Registry、Action Tool、Human Approval 与自动恢复；否则优先修 Context/Tool contract，而不是继续扩大模型。</p></div></section>
+<section class="section"><h2>数据来源与筛选原则</h2>
+<p class="facts">优先：Apache 官方发布、官方工程博客/技术文档、论文、项目官方 release notes、经过验证的工程实践。过滤：营销稿、重复版本介绍、无工程细节的观点文章。对“本周无重大版本变化”的 Flink/Spark/Kafka，仅作为基线说明，不为了凑数制造新闻。</p>
+<p class="facts"><b>本期事实时间窗口：</b>重点覆盖 2026-12-26 至 2027-01-01，并补充对本周架构判断仍直接相关的 12/8–12/22 官方发布。</p></section>
 
-<section class="footer"><p><b>数据来源与筛选原则：</b>优先 Apache 官方项目、厂商官方工程博客/Release、论文与可复现实验；过滤营销稿、重复转载和无工程细节内容。事实与分析判断分开标注；本周 Kafka/Spark 若无新的高价值稳定版本，不强行凑新闻。</p>
-<p>主要来源：<a target="_blank" rel="noopener noreferrer" href="https://flink.apache.org/">Apache Flink</a> · <a target="_blank" rel="noopener noreferrer" href="https://clickhouse.com/blog/clickhouse-release-26-11">ClickHouse</a> · <a target="_blank" rel="noopener noreferrer" href="https://spark.apache.org/news/">Apache Spark</a> · <a target="_blank" rel="noopener noreferrer" href="https://kafka.apache.org/blog">Apache Kafka</a> · <a target="_blank" rel="noopener noreferrer" href="https://airflow.apache.org/">Apache Airflow</a> · <a target="_blank" rel="noopener noreferrer" href="https://doris.apache.org/blog/">Apache Doris</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.lancedb.com/blog/">LanceDB</a></p>
-<p>本周更新时间：2026-12-25 09:00（Asia/Shanghai） · 单文件 HTML · 无构建依赖</p></section>
+<footer class="footer">本周更新时间：2027-01-01 09:00（Asia/Shanghai） · 固定站点：<a href="https://ningyanhui.github.io/ningyanhui/" target="_blank" rel="noopener noreferrer">ningyanhui.github.io/ningyanhui/</a></footer>
 </main></body></html>
